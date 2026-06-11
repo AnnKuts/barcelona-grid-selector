@@ -19,7 +19,7 @@ const DistrictPolygons: React.FC = () => (
         <Tooltip sticky className="district-tooltip">
           <strong>{d.name}</strong>
           <br />
-          <small style={{ opacity: 0.65 }}>approximate boundary</small>
+          <small style={{ opacity: 0.55 }}>OSM boundary · click grid points to select</small>
         </Tooltip>
       </Polygon>
     ))}

@@ -41,7 +41,7 @@ const App: React.FC = () => {
             Search point planner · Eixample · Gràcia · Ciutat Vella
           </div>
         </div>
-        <div className={styles.badge}>⚠ District boundaries are approximate</div>
+        <div className={styles.badge}>OSM district boundaries</div>
       </header>
 
       <div className={styles.body}>
