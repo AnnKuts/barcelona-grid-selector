@@ -1,0 +1,95 @@
+.tableWrapper {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.table thead tr {
+  background: var(--bg-card2);
+  border-bottom: 2px solid var(--border);
+}
+
+.table th {
+  padding: 9px 14px;
+  text-align: left;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.table tbody tr {
+  border-bottom: 1px solid var(--border-light);
+  transition: background 150ms ease;
+}
+
+.table tbody tr:hover {
+  background: var(--bg-card2);
+}
+
+.table td {
+  padding: 8px 14px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.table td:first-child {
+  font-family: 'Inter', sans-serif;
+}
+
+.notes {
+  color: var(--text-muted) !important;
+}
+
+/* District pills */
+.pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+}
+
+.pill-eixample {
+  background: rgba(247, 129, 102, 0.15);
+  color: var(--dist-eixample);
+}
+
+.pill-gracia {
+  background: rgba(126, 231, 135, 0.12);
+  color: var(--dist-gracia);
+}
+
+.pill-ciutat {
+  background: rgba(121, 192, 255, 0.12);
+  color: var(--dist-ciutat);
+}
+
+/* Empty state */
+.emptyState {
+  text-align: center;
+  padding: 48px 20px;
+  color: var(--text-muted);
+  font-size: 13px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.emptyState p {
+  margin: 0;
+  max-width: 340px;
+}
+
+.emptyIcon {
+  font-size: 38px;
+}
