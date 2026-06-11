@@ -1,19 +1,19 @@
 import { useState, useCallback, useMemo } from 'react';
-import type { GridPoint } from '../types';
+import type { GridPoint, DistrictKey } from '../types';
 import { buildGrid, toCsvRows, serializeCsv } from '../utils/grid';
-import { DEFAULT_SPACING_M, DEFAULT_RADIUS_M } from '../constants/districts';
+import { DEFAULT_RADIUS_M, DISTRICT_KEYS } from '../constants/districts';
 
 export interface GridState {
   gridPoints: GridPoint[];
   selected: Set<string>;
-  spacingM: number;
+  selectedDistricts: Set<DistrictKey>;
   radiusM: number;
   csv: string;
   selectedPoints: GridPoint[];
 }
 
 export interface GridActions {
-  setSpacing: (m: number) => void;
+  toggleDistrict: (key: DistrictKey) => void;
   setRadius: (m: number) => void;
   togglePoint: (id: string) => void;
   selectAll: () => void;
@@ -21,11 +21,16 @@ export interface GridActions {
 }
 
 export function useGrid(): GridState & GridActions {
-  const [spacingM, setSpacingM] = useState(DEFAULT_SPACING_M);
+  const [selectedDistricts, setSelectedDistricts] = useState<Set<DistrictKey>>(
+    new Set(Array.from(DISTRICT_KEYS)),
+  );
   const [radiusM, setRadiusM] = useState(DEFAULT_RADIUS_M);
   const [selected, setSelected] = useState<Set<string>>(new Set());
 
-  const gridPoints = useMemo(() => buildGrid(spacingM), [spacingM]);
+  const gridPoints = useMemo(
+    () => buildGrid(selectedDistricts, radiusM),
+    [selectedDistricts, radiusM],
+  );
 
   const selectedPoints = useMemo(
     () => gridPoints.filter((p) => selected.has(p.id)),
@@ -37,13 +42,18 @@ export function useGrid(): GridState & GridActions {
     [selectedPoints, radiusM],
   );
 
-  const setSpacing = useCallback((m: number) => {
-    setSpacingM(m);
+  const toggleDistrict = useCallback((key: DistrictKey) => {
+    setSelectedDistricts((prev) => {
+      const next = new Set(prev);
+      next.has(key) ? next.delete(key) : next.add(key);
+      return next;
+    });
     setSelected(new Set());
   }, []);
 
   const setRadius = useCallback((m: number) => {
     setRadiusM(m);
+    setSelected(new Set());
   }, []);
 
   const togglePoint = useCallback((id: string) => {
@@ -55,7 +65,7 @@ export function useGrid(): GridState & GridActions {
   }, []);
 
   const selectAll = useCallback(() => {
-    setSelected(new Set(gridPoints.map((p) => p.id)));
+    setSelected(new Set(Array.from(gridPoints).map((p) => p.id)));
   }, [gridPoints]);
 
   const clearAll = useCallback(() => {
@@ -65,11 +75,11 @@ export function useGrid(): GridState & GridActions {
   return {
     gridPoints,
     selected,
-    spacingM,
+    selectedDistricts,
     radiusM,
     csv,
     selectedPoints,
-    setSpacing,
+    toggleDistrict,
     setRadius,
     togglePoint,
     selectAll,

@@ -4,12 +4,12 @@
   display: flex;
   flex-direction: column;
   overflow-y: auto;
-  width: 260px;
+  width: 272px;
   flex-shrink: 0;
 }
 
 .section {
-  padding: 18px 16px;
+  padding: 16px 16px;
   border-bottom: 1px solid var(--border-light);
 }
 
@@ -23,35 +23,61 @@
   letter-spacing: 1.2px;
   text-transform: uppercase;
   color: var(--text-muted);
-  margin: 0 0 12px;
+  margin: 0 0 6px;
 }
 
+.hint {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin: 0 0 10px;
+}
+
+/* District toggles */
 .districtList {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 7px;
 }
 
-.districtItem {
+.districtToggle {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 8px 10px;
+  width: 100%;
+  padding: 9px 11px;
   border-radius: var(--radius);
   border: 1px solid var(--border-light);
   background: var(--bg-card2);
   font-size: 13px;
   font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 150ms ease;
+  text-align: left;
+  font-family: 'Inter', sans-serif;
+  opacity: 0.55;
+}
+
+.districtToggle:hover {
+  opacity: 0.85;
+  border-color: var(--border);
+}
+
+.districtActive {
+  color: var(--text-primary);
+  background: var(--bg-card2);
+  opacity: 1;
 }
 
 .dot {
-  width: 12px;
-  height: 12px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
   flex-shrink: 0;
+  transition: background 150ms ease;
 }
 
 .districtName {
@@ -61,14 +87,21 @@
 .districtCount {
   font-size: 11px;
   font-weight: 600;
-  color: var(--text-secondary);
   font-family: 'JetBrains Mono', monospace;
 }
 
+.districtOff {
+  font-size: 10px;
+  color: var(--text-muted);
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.5px;
+}
+
+/* Radius controls */
 .controlGroup {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 10px;
 }
 
 .controlRow {
@@ -84,46 +117,27 @@
   font-weight: 500;
 }
 
-.controlValue {
+.radiusInputWrap {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.unit {
   font-size: 12px;
-  font-weight: 600;
+  color: var(--text-muted);
   font-family: 'JetBrains Mono', monospace;
-  color: var(--accent);
-}
-
-.slider {
-  -webkit-appearance: none;
-  width: 100%;
-  height: 4px;
-  background: var(--border);
-  border-radius: 4px;
-  outline: none;
-  cursor: pointer;
-}
-
-.slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: var(--accent);
-  cursor: pointer;
-  box-shadow: 0 0 8px var(--accent-glow);
-  transition: transform 150ms ease;
-}
-
-.slider::-webkit-slider-thumb:hover {
-  transform: scale(1.2);
 }
 
 .numberInput {
-  width: 84px;
+  width: 72px;
   background: var(--bg-card2);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   color: var(--text-primary);
   font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
+  font-size: 13px;
+  font-weight: 600;
   padding: 5px 8px;
   text-align: right;
 }
@@ -134,6 +148,45 @@
   box-shadow: 0 0 0 3px var(--accent-glow);
 }
 
+.radiusPresets {
+  display: flex;
+  gap: 5px;
+}
+
+.presetBtn {
+  flex: 1;
+  padding: 5px 0;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'JetBrains Mono', monospace;
+  transition: all 150ms ease;
+}
+
+.presetBtn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.presetActive {
+  background: var(--accent-glow);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.coverageNote {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-family: 'JetBrains Mono', monospace;
+  margin-top: 2px;
+  line-height: 1.5;
+}
+
+/* Buttons */
 .btnStack {
   display: flex;
   flex-direction: column;
@@ -199,6 +252,7 @@
   box-shadow: 0 0 12px rgba(63, 185, 80, 0.3);
 }
 
+/* Stats */
 .statsGrid {
   display: grid;
   grid-template-columns: 1fr 1fr;

@@ -49,9 +49,9 @@ const App: React.FC = () => {
           gridCount={grid.gridPoints.length}
           selectedCount={grid.selectedPoints.length}
           selectedPoints={grid.selectedPoints}
-          spacingM={grid.spacingM}
+          selectedDistricts={grid.selectedDistricts}
           radiusM={grid.radiusM}
-          onSpacingChange={grid.setSpacing}
+          onToggleDistrict={grid.toggleDistrict}
           onRadiusChange={grid.setRadius}
           onSelectAll={grid.selectAll}
           onClearAll={grid.clearAll}

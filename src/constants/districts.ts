@@ -58,7 +58,7 @@ export const MAP_CENTER: LatLngTuple = [41.3951, 2.168];
 export const MAP_ZOOM = 14;
 
 export const DEFAULT_SPACING_M = 700;
-export const DEFAULT_RADIUS_M = 900;
+export const DEFAULT_RADIUS_M = 1000;
 
 export const SPACING_MIN = 300;
 export const SPACING_MAX = 1500;

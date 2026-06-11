@@ -1,6 +1,8 @@
 import type { GridPoint, CsvRow, DistrictKey } from '../types';
 import { DISTRICTS } from '../constants/districts';
 
+const COVERAGE_FACTOR = 0.85;
+
 export function metresToDeg(metres: number, lat: number) {
   const latDeg = metres / 111_320;
   const lngDeg = metres / (111_320 * Math.cos((lat * Math.PI) / 180));
@@ -24,8 +26,17 @@ export function pointInPolygon(
   return inside;
 }
 
-export function buildGrid(spacingMetres: number): GridPoint[] {
-  const allPolygons = Object.values(DISTRICTS).flatMap((d) => d.polygon);
+export function buildGrid(
+  selectedDistricts: Set<DistrictKey>,
+  radiusM: number,
+): GridPoint[] {
+  if (selectedDistricts.size === 0) return [];
+
+  const spacingM = radiusM * COVERAGE_FACTOR;
+
+  const activeDistricts = Array.from(selectedDistricts).map((k) => DISTRICTS[k]);
+
+  const allPolygons = activeDistricts.flatMap((d) => d.polygon);
   const allLats = allPolygons.map(([lat]) => lat);
   const allLngs = allPolygons.map(([, lng]) => lng);
 
@@ -35,17 +46,17 @@ export function buildGrid(spacingMetres: number): GridPoint[] {
   const maxLng = Math.max(...allLngs);
 
   const midLat = (minLat + maxLat) / 2;
-  const { latDeg, lngDeg } = metresToDeg(spacingMetres, midLat);
+  const { latDeg, lngDeg } = metresToDeg(spacingM, midLat);
 
   const points: GridPoint[] = [];
-  let idx = 0;
+  const counters: Partial<Record<DistrictKey, number>> = {};
 
   for (let lat = minLat; lat <= maxLat + latDeg; lat += latDeg) {
     for (let lng = minLng; lng <= maxLng + lngDeg; lng += lngDeg) {
       let districtKey: DistrictKey | null = null;
 
-      for (const [key, district] of Object.entries(DISTRICTS) as [DistrictKey, typeof DISTRICTS[DistrictKey]][]) {
-        if (pointInPolygon(lat, lng, district.polygon)) {
+      for (const key of selectedDistricts) {
+        if (pointInPolygon(lat, lng, DISTRICTS[key].polygon)) {
           districtKey = key;
           break;
         }
@@ -53,13 +64,15 @@ export function buildGrid(spacingMetres: number): GridPoint[] {
 
       if (!districtKey) continue;
 
+      counters[districtKey] = (counters[districtKey] ?? 0) + 1;
+      const seq = counters[districtKey]!;
+
       points.push({
-        id: `${districtKey}_${String(idx).padStart(3, '0')}`,
+        id: `${districtKey}_${String(seq).padStart(3, '0')}`,
         lat: parseFloat(lat.toFixed(6)),
         lng: parseFloat(lng.toFixed(6)),
         district: districtKey,
       });
-      idx++;
     }
   }
 
